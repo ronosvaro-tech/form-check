@@ -2,717 +2,281 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>בדיקת טכניקה</title>
-<meta name="description" content="מעלים סרטון אימון קצר, והדפדפן עוקב אחרי 33 נקודות בגוף, סופר חזרות, נותן ציון לכל חזרה ומחזיר סרטון עם שלד ותיקונים.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>מאמן קולי</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#141414,#f1f1f1);--mute:light-dark(#5b5e66,#a2a5ac);--line:light-dark(#e3e3e6,#2a2c31);--card:light-dark(#f5f5f6,#1a1c20);--red:#e0301e;--redd:#b5200f;--good:#0a9f7c;--mid:#e88700;--bad:#e0301e}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Rubik,Heebo,sans-serif;line-height:1.1;margin:0}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-header.top{background:var(--red);color:#fff}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
-.brand{font:800 20px Rubik,sans-serif;display:flex;align-items:center;gap:10px}
-.brand svg{flex:none}
-.tag{font-size:14px;opacity:.9}
-.hero{background:var(--red);color:#fff;padding:18px 0 56px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start}
-.hero h1{font-size:clamp(34px,5.2vw,54px);font-weight:800;margin:8px 0 16px}
-.hero p{font-size:18px;max-width:34em;margin:0 0 20px;opacity:.95}
-.hero .art{width:100%;max-width:420px;height:auto;display:block;margin-top:8px}
-.tool{background:var(--bg);color:var(--ink);border-radius:18px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
-.step{margin-bottom:22px}
-.step h3{font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.step h3 b{background:var(--ink);color:var(--bg);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:14px;flex:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{cursor:pointer}
-.chips input{position:absolute;opacity:0;pointer-events:none}
-.chips span{display:block;padding:9px 14px;border:2px solid var(--line);border-radius:12px;font-weight:500;min-height:44px;line-height:1.25}
-.chips span small{display:block;font-size:13px;color:var(--mute);font-weight:400}
-.chips input:checked+span{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}
-.chips input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.seg{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
-.seg button{border:0;background:none;color:inherit;font:inherit;padding:8px 14px;min-height:40px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-input[type=number]{font:inherit;font-size:16px;width:96px;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:44px}
-input:focus-visible,button:focus-visible,.drop:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.hint{font-size:14px;color:var(--mute);margin:8px 0 0}
-.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;cursor:pointer;transition:border-color .15s}
-.drop.over,.drop:hover{border-color:var(--red)}
-.drop strong{display:block;font-size:17px}
-.drop .fn{margin-top:6px;font-weight:700;color:var(--red);overflow-wrap:anywhere}
-.btn{font:700 17px Rubik,sans-serif;border:0;border-radius:14px;padding:14px 22px;min-height:52px;cursor:pointer;background:var(--red);color:#fff}
-.btn:hover{background:var(--redd)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
-.btn.ghost:hover{border-color:var(--ink)}
-.btn.wide{width:100%}
-.priv{font-size:14px;color:var(--mute);text-align:center;margin:10px 0 0}
-.err{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--ink);border-radius:12px;padding:12px 14px;margin-top:12px;display:none}
-.err.on{display:block}
-.busy{display:none;margin-top:6px}
-.busy.on{display:block}
-.bar{height:12px;background:var(--line);border-radius:8px;overflow:hidden;margin:10px 0}
-.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
-.busy .row{justify-content:space-between}
-#results{display:none;padding:48px 0}
-#results.on{display:block}
-#results h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
-.sub{color:var(--mute);margin:0 0 24px}
-.res{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
-.player{background:#000;border-radius:16px;overflow:hidden;position:relative}
-.player canvas{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;margin:0 auto}
-.ctrl{display:flex;align-items:center;gap:10px;padding:10px 0}
-.ctrl input[type=range]{flex:1;accent-color:var(--red);height:44px}
-.ctrl .t{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute);white-space:nowrap}
-.ico{width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;display:grid;place-items:center;flex:none}
-.speed{font:inherit;font-size:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px;min-height:44px}
-.score{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:18px}
-.score .big{font:800 clamp(64px,9vw,96px)/0.9 Rubik,sans-serif}
-.score .big small{font-size:.35em;color:var(--mute);font-weight:500}
-.score .gr{font:700 22px Rubik,sans-serif}
-.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
-.kpi{background:var(--card);border-radius:14px;padding:12px 14px}
-.kpi b{display:block;font:700 26px Rubik,sans-serif}
-.kpi span{font-size:14px;color:var(--mute)}
-.fix{border-inline-start:5px solid var(--red);background:var(--card);border-radius:12px;padding:12px 16px;margin-bottom:18px}
-.fix b{display:block;font-family:Rubik,sans-serif}
-.checks{list-style:none;padding:0;margin:0 0 18px}
-.checks li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:8px 0;border-bottom:1px solid var(--line)}
-.checks .mini{grid-column:1/-1;height:6px;background:var(--line);border-radius:4px;overflow:hidden}
-.checks .mini i{display:block;height:100%}
-.chart{margin:24px 0 8px}
-.chart canvas{width:100%;height:170px;display:block;cursor:pointer;background:var(--card);border-radius:14px}
-.chart p{font-size:14px;color:var(--mute);margin:6px 0 0}
-.reps{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:18px}
-.rep{background:var(--card);border-radius:14px;padding:14px;cursor:pointer;border:2px solid transparent}
-.rep:hover,.rep:focus-visible{border-color:var(--red);outline:0}
-.rep .h{display:flex;justify-content:space-between;align-items:baseline;font-family:Rubik,sans-serif;font-weight:700}
-.rep .h em{font-style:normal;font-size:24px}
-.rep .m{font-size:14px;color:var(--mute);margin:4px 0 6px}
-.rep ul{margin:0;padding-inline-start:18px;font-size:14px}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-details{margin-top:26px;border:2px solid var(--line);border-radius:14px;padding:12px 16px}
-summary{cursor:pointer;font-weight:700;min-height:28px}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}
-th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
-.tips{background:var(--card);padding:56px 0}
-.tips h2,.how h2{font-size:clamp(28px,4vw,40px);margin-bottom:24px}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.tip{background:var(--bg);border-radius:16px;padding:18px}
-.tip svg{display:block;margin-bottom:10px}
-.tip b{display:block;font-family:Rubik,sans-serif;font-size:18px;margin-bottom:4px}
-.tip p{margin:0;color:var(--mute);font-size:15px}
-.how{padding:56px 0}
-.how ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 32px}
-.how li{border-top:3px solid var(--ink);padding-top:12px}
-.how li b{display:block;font-family:Rubik,sans-serif;font-size:18px}
-footer{background:var(--red);color:#fff;padding:22px 0;font-size:14px}
-.livebar{display:none;padding:12px 0}
-#results.live .livebar{display:block}
-#results.live .ctrl,#results.live .chart,#results.live .res>div:last-child,#results.live .reps,#results.live details,#results.live .sub{display:none}
-#results.live .res{grid-template-columns:minmax(0,1fr);max-width:900px;margin:0 auto}
-#v,#cam{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0}
-@media(max-width:900px){.hero .wrap,.res{grid-template-columns:minmax(0,1fr)}.hero .art{display:none}.hero{padding-bottom:36px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;color:#fff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#start{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:28px;padding:24px}
+#go{position:relative;width:170px;height:170px;border-radius:50%;border:0;background:#e0301e;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(224,48,30,.6);animation:pulse 2s infinite}
+#go:focus-visible{outline:4px solid #fff;outline-offset:6px}
+#go svg.ring{position:absolute;inset:-10px;width:190px;height:190px;transform:rotate(-90deg)}
+#go svg.ring circle{fill:none;stroke:#fff;stroke-width:5;stroke-dasharray:578;stroke-dashoffset:578;transition:stroke-dashoffset .2s}
+#go.load{animation:none;background:#5a1a12}
+@keyframes pulse{70%{box-shadow:0 0 0 26px rgba(224,48,30,0)}100%{box-shadow:0 0 0 0 rgba(224,48,30,0)}}
+#hint{color:#9a9a9a;font-size:15px;text-align:center;max-width:22em}
+#stage{position:fixed;inset:0;display:none}
+#stage.on{display:block}
+#cv{width:100%;height:100%;object-fit:contain;display:block}
+#cv.mirror{transform:scaleX(-1)}
+#cap{position:fixed;inset-inline:16px;bottom:calc(28px + env(safe-area-inset-bottom));text-align:center;font-size:clamp(22px,6vw,40px);font-weight:800;text-shadow:0 2px 12px #000;opacity:0;transition:opacity .25s;pointer-events:none}
+#cap.on{opacity:1}
+#cam{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#go{animation:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="6" r="4" fill="#fff"/><path d="M15 11v8M15 13l-7 4M15 13l7-4M15 19l-5 8M15 19l6 7" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>בדיקת טכניקה</div>
-  <div class="tag">ניתוח תנועה בדפדפן</div>
-</div></header>
-
-<section class="hero"><div class="wrap">
-  <div>
-    <h1>ציון לכל חזרה באימון שלך</h1>
-    <p>מעלים סרטון קצר מהטלפון. הבינה המלאכותית עוקבת אחרי 33 נקודות בגוף בכל פריים, סופרת חזרות, נותנת ציון לטכניקה ומחזירה סרטון עם שלד, זוויות ותיקונים, מוכן לשמירה ולפרסום.</p>
-    <svg class="art" viewBox="0 0 420 330" role="img" aria-label="דמות בסקוואט עם שלד מעקב, זווית ברך וציון">
-      <rect x="0" y="0" width="420" height="330" rx="18" fill="#1c1d21"/>
-      <rect x="0" y="290" width="420" height="40" fill="#2a2c31"/>
-      <g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none">
-        <path d="M170 92 L150 168 L222 196 L196 286"/>
-        <path d="M170 92 L205 132 L250 126"/>
-      </g>
-      <path d="M222 196 L196 286" stroke="#e0301e" stroke-width="8" stroke-linecap="round"/>
-      <path d="M150 168 L222 196" stroke="#e0301e" stroke-width="8" stroke-linecap="round"/>
-      <circle cx="176" cy="66" r="20" fill="#fff"/>
-      <g fill="#e0301e"><circle cx="170" cy="92" r="7"/><circle cx="150" cy="168" r="7"/><circle cx="222" cy="196" r="9"/><circle cx="196" cy="286" r="7"/><circle cx="205" cy="132" r="7"/><circle cx="250" cy="126" r="7"/></g>
-      <path d="M208 170 A30 30 0 0 1 238 214" stroke="#ffd2cc" stroke-width="4" fill="none"/>
-      <rect x="244" y="176" width="66" height="34" rx="8" fill="#e0301e"/>
-      <text x="277" y="200" fill="#fff" font-family="Rubik,sans-serif" font-size="20" font-weight="700" text-anchor="middle">88°</text>
-      <rect x="292" y="20" width="110" height="78" rx="12" fill="#fff"/>
-      <text x="347" y="48" fill="#5b5e66" font-family="Heebo,sans-serif" font-size="14" text-anchor="middle">חזרה 4 מתוך 8</text>
-      <text x="347" y="84" fill="#0a9f7c" font-family="Rubik,sans-serif" font-size="32" font-weight="800" text-anchor="middle">92</text>
-      <rect x="20" y="252" width="230" height="28" rx="8" fill="rgba(0,0,0,.55)"/>
-      <text x="236" y="272" fill="#fff" font-family="Heebo,sans-serif" font-size="14" text-anchor="end">עומק מלא · ירידה בשליטה</text>
-    </svg>
-  </div>
-
-  <form class="tool" id="form" novalidate>
-    <div class="step">
-      <h3><b>1</b>תרגיל</h3>
-      <div class="chips" id="exs"></div>
-    </div>
-    <div class="step">
-      <h3><b>2</b>הגובה שלך</h3>
-      <div class="row">
-        <div class="seg" role="group" aria-label="יחידות גובה">
-          <button type="button" id="uCm" aria-pressed="true">ס״מ</button>
-          <button type="button" id="uFt" aria-pressed="false">רגל / אינץ׳</button>
-        </div>
-        <span id="cmBox"><input type="number" id="hCm" min="100" max="230" value="175" aria-label="גובה בסנטימטרים"> ס״מ</span>
-        <span id="ftBox" hidden><input type="number" id="hFt" min="3" max="7" value="5" aria-label="רגל"> רגל <input type="number" id="hIn" min="0" max="11" value="9" aria-label="אינץ׳"> אינץ׳</span>
-      </div>
-      <p class="hint">משמש להמרת פיקסלים לסנטימטרים ולמהירויות אמיתיות.</p>
-    </div>
-    <div class="step">
-      <h3><b>3</b>מקור</h3>
-      <div class="seg" role="group" aria-label="מקור" style="margin-bottom:12px">
-        <button type="button" id="mLive" aria-pressed="true">מצלמה חיה</button>
-        <button type="button" id="mFile" aria-pressed="false">סרטון מוקלט</button>
-      </div>
-      <div id="liveBox">
-        <div class="row">
-          <div class="seg" role="group" aria-label="מצלמה">
-            <button type="button" id="fUser" aria-pressed="true">מצלמה קדמית</button>
-            <button type="button" id="fEnv" aria-pressed="false">מצלמה אחורית</button>
-          </div>
-          <label class="row" style="gap:6px;min-height:44px"><input type="checkbox" id="voice" checked style="width:20px;height:20px;accent-color:#e0301e"> הקראה בקול</label>
-        </div>
-        <p class="hint">יש 5 שניות להיכנס לעמדה. עמדו כך שכל הגוף ייכנס לפריים, מהצד למצלמה, ולחצו "עצור" בסוף הסט.</p>
-      </div>
-      <div id="fileBox" hidden>
-        <div class="drop" id="drop" tabindex="0" role="button" aria-label="בחירת סרטון">
-          <strong>גררו לכאן סרטון אימון</strong>
-          <span class="hint">או לחצו לבחירת קובץ · עד 60 שניות</span>
-          <div class="fn" id="fname"></div>
-        </div>
-        <input type="file" id="file" accept="video/*" hidden>
-      </div>
-    </div>
-    <div class="step">
-      <h3><b>4</b>דיוק</h3>
-      <div class="seg" role="group" aria-label="דיוק">
-        <button type="button" id="aBest" aria-pressed="true">הכי מדויק</button>
-        <button type="button" id="aFast" aria-pressed="false">מהיר</button>
-      </div>
-      <p class="hint" id="accHint">מודל כבד (כ־30 מ״ב, פעם אחת) ו־30 פריימים לשנייה.</p>
-    </div>
-    <button class="btn wide" id="go" type="submit">הפעלת מצלמה והתחלת סט</button>
-    <p class="priv">הכול רץ בתוך הדפדפן. התמונה לא יוצאת מהמחשב.</p>
-    <div class="busy" id="busy">
-      <div class="row"><b id="bTitle">טוען את מודל הבינה המלאכותית</b><button type="button" class="btn ghost" id="cancel" style="min-height:40px;padding:6px 14px;font-size:15px">ביטול</button></div>
-      <div class="bar"><i id="bFill"></i></div>
-      <div class="hint" id="bText">בהרצה הראשונה המודל יורד ונשמר בדפדפן.</div>
-    </div>
-    <div class="err" id="err"></div>
-  </form>
-</div></section>
-
-<section id="results"><div class="wrap">
-  <h2 id="rTitle">התוצאות</h2>
-  <p class="sub" id="rSub"></p>
-  <div class="res">
-    <div>
-      <div class="player"><canvas id="cv"></canvas></div>
-      <div class="livebar"><button class="btn wide" id="stopLive" type="button">עצור וקבל ציון</button></div>
-      <div class="ctrl">
-        <button class="ico" id="play" type="button" aria-label="נגן"><svg width="18" height="18" viewBox="0 0 18 18" id="playIco"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg></button>
-        <input type="range" id="seek" min="0" max="1000" value="0" aria-label="מיקום בסרטון">
-        <span class="t" id="time">0.0 / 0.0 ש׳</span>
-        <select class="speed" id="rate" aria-label="מהירות ניגון"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select>
-      </div>
-      <div class="chart"><canvas id="ch" aria-label="גרף זווית לאורך הסרטון"></canvas><p id="chCap"></p></div>
-    </div>
-    <div>
-      <div class="score"><div class="big" id="sBig">0<small>/100</small></div><div class="gr" id="sGr"></div></div>
-      <div class="kpis" id="kpis"></div>
-      <div class="fix" id="fix"></div>
-      <ul class="checks" id="checks"></ul>
-      <div class="acts">
-        <button class="btn" id="save" type="button">שמירת הסרטון המדורג</button>
-        <button class="btn ghost" id="again" type="button">סרטון נוסף</button>
-      </div>
-      <p class="hint" id="saveMsg"></p>
-    </div>
-  </div>
-  <div class="reps" id="reps"></div>
-  <details id="raw">
-    <summary>הצגת נתוני המעקב הגולמיים</summary>
-    <div class="scroll"><table id="rawT"></table></div>
-    <div class="acts"><button class="btn ghost" id="csv" type="button">הורדת CSV של כל הפריימים</button></div>
-  </details>
-</div></section>
-
-<section class="tips"><div class="wrap">
-  <h2>מצלמים נכון, מקבלים ציון נכון</h2>
-  <div class="tgrid" id="tips"></div>
-</div></section>
-
-<section class="how"><div class="wrap">
-  <h2>איך זה נמדד</h2>
-  <ul>
-    <li><b>מעקב גוף</b>MediaPipe Pose Landmarker של גוגל מאתר 33 נקודות בכל פריים. במצב מדויק משתמשים בגרסה הכבדה של המודל.</li>
-    <li><b>חזרות וקצב</b>נגזרים מעקומת הזווית של המפרק הראשי בתרגיל, בדיוק של בערך פריים אחד.</li>
-    <li><b>זוויות</b>נמדדות במישור המצלמה, ולכן צילום מהצד בדיוק (או מאחור במתח) נותן את התוצאה המדויקת ביותר.</li>
-    <li><b>מרחקים ומהירויות</b>מכוילים לפי הגובה שהזנתם, בטווח של בערך ±10%.</li>
-    <li><b>ציון</b>כל חזרה מתחילה ב־100, וכל בדיקה שנכשלה מורידה נקודות, עם הסבר מה לתקן.</li>
-    <li><b>פרטיות</b>הסרטון מעובד במחשב שלכם בלבד. רק המודל עצמו יורד מהאינטרנט.</li>
-  </ul>
-</div></section>
-
-<footer><div class="wrap">בדיקת טכניקה · מעקב גוף באמצעות Google MediaPipe · זה לא ייעוץ רפואי. אם משהו כואב, עצרו.</div></footer>
-
-<video id="v" playsinline muted preload="auto"></video>
+<div id="start">
+  <button id="go" aria-label="התחל אימון">
+    <svg class="ring" viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="92"/></svg>
+    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 12l34 20-34 20z" fill="#fff"/></svg>
+  </button>
+  <p id="hint">שים את הטלפון מהצד, כך שיראה את כל הגוף</p>
+</div>
+<div id="stage"><canvas id="cv"></canvas></div>
+<div id="cap" aria-live="polite"></div>
 <video id="cam" playsinline muted autoplay></video>
 
 <script type="module">
-import {PoseLandmarker, FilesetResolver} from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
+import {SIDE,BONES,EX,ang,pct,analyze} from './core.js';
+import {PoseLandmarker,FilesetResolver} from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
 {
 const WASM='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
-const MODELS={
-  best:{url:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task',fps:30,hint:'מודל כבד (כ־30 מ״ב, פעם אחת) ו־30 פריימים לשנייה.'},
-  fast:{url:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',fps:15,hint:'מודל קל (כ־6 מ״ב) ו־15 פריימים לשנייה. מהיר פי 3–4, פחות מדויק.'}
-};
+const MODEL='https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task';
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store={get(k,d){try{const v=localStorage.getItem('fc_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('fc_'+k,JSON.stringify(v))}catch(e){}}};
-
-const SIDE={L:{nose:0,shoulder:11,elbow:13,wrist:15,hip:23,knee:25,ankle:27,heel:29,foot:31},R:{nose:0,shoulder:12,elbow:14,wrist:16,hip:24,knee:26,ankle:28,heel:30,foot:32}};
-const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,29],[29,31],[27,31],[28,30],[30,32],[28,32]];
-
-// ---- checks: each returns {ok} ; c = rep context
-const EX={
-  squat:{n:'סקוואט',cam:'מהצד',j:['hip','knee','ankle'],ph:'min',lab:['ירידה','עלייה'],conc:1,sp:'hip',checks:[
-    {k:'עומק מלא',cue:'רדו עמוק יותר, לפחות עד שהירך מקבילה לרצפה',cost:25,f:c=>c.turnAng<=100},
-    {k:'גב יציב',cue:'החזה נופל קדימה. הרימו חזה ושמרו על גב זקוף יותר',cost:20,f:c=>c.torso(c.turn)<=50},
-    {k:'נעילה למעלה',cue:'סיימו כל חזרה בעמידה מלאה, עם ברכיים ואגן ישרים',cost:15,f:c=>c.rest>=160},
-    {k:'עקבים על הרצפה',cue:'העקבים מתרוממים. שמרו על כף רגל מלאה על הרצפה',cost:15,f:c=>c.rise('heel',c.start,c.turn)<=3},
-    {k:'ירידה בשליטה',cue:'הירידה מהירה מדי. רדו לאט, לפחות שנייה',cost:15,f:c=>c.t1>=0.8}]},
-  pushup:{n:'שכיבות סמיכה',cam:'מהצד',j:['shoulder','elbow','wrist'],ph:'min',lab:['ירידה','עלייה'],conc:1,sp:'shoulder',checks:[
-    {k:'עומק מלא',cue:'רדו נמוך יותר, עד שהמרפק בזווית 90 מעלות או פחות',cost:25,f:c=>c.turnAng<=95},
-    {k:'גוף בקו ישר',cue:'האגן שוקע או מורם. כווצו בטן וישבן כדי לשמור על קו ישר',cost:25,f:c=>c.minOver(i=>c.ang3(i,'shoulder','hip','ankle'))>=158},
-    {k:'נעילה למעלה',cue:'ישרו את הידיים עד הסוף בראש התנועה',cost:15,f:c=>c.rest>=155},
-    {k:'ירידה בשליטה',cue:'אל תיפלו למטה. רדו בשליטה',cost:15,f:c=>c.t1>=0.6}]},
-  curl:{n:'כפיפת מרפקים',cam:'מהצד',j:['shoulder','elbow','wrist'],ph:'min',lab:['הרמה','הורדה'],conc:0,sp:'wrist',checks:[
-    {k:'כיווץ מלא',cue:'הרימו את המשקולת עד הסוף, קרוב לכתף',cost:20,f:c=>c.turnAng<=60},
-    {k:'יישור מלא',cue:'הורידו עד יד כמעט ישרה בתחתית',cost:20,f:c=>c.rest>=145},
-    {k:'מרפק צמוד',cue:'המרפק בורח קדימה. הצמידו אותו לצד הגוף',cost:20,f:c=>c.maxOver(i=>c.limbTilt(i,'shoulder','elbow'))<=25},
-    {k:'בלי תנופה',cue:'יש תנופה מהגב. עמדו יציב ותנו לזרוע לעבוד',cost:20,f:c=>c.spanOver(i=>c.torso(i))<=10},
-    {k:'הורדה איטית',cue:'הורידו לאט, לפחות שנייה',cost:10,f:c=>c.t2>=1.0}]},
-  pullup:{n:'מתח',cam:'מאחור או מלפנים',j:['shoulder','elbow','wrist'],ph:'min',lab:['משיכה','הורדה'],conc:0,sp:'shoulder',checks:[
-    {k:'סנטר מעל המוט',cue:'הסנטר לא עבר את המוט. משכו גבוה יותר',cost:25,f:c=>c.chinOver()},
-    {k:'תלייה מלאה',cue:'רדו עד ידיים ישרות בין החזרות',cost:20,f:c=>c.rest>=150},
-    {k:'בלי נדנוד',cue:'הגוף מתנדנד. כווצו בטן ושמרו רגליים יציבות',cost:20,f:c=>c.minOver(i=>c.ang3(i,'shoulder','hip','knee'))>=145},
-    {k:'הורדה בשליטה',cue:'אל תיפלו למטה. הורידו בשליטה',cost:15,f:c=>c.t2>=0.8}]},
-  deadlift:{n:'דדליפט',cam:'מהצד',j:['shoulder','hip','knee'],ph:'max',lab:['הרמה','הורדה'],conc:0,sp:'hip',checks:[
-    {k:'נעילה למעלה',cue:'סיימו בעמידה זקופה, עם אגן קדימה וכתפיים מעל האגן',cost:20,f:c=>c.turnAng>=165},
-    {k:'מוט קרוב לגוף',cue:'המוט מתרחק מהגוף. החליקו אותו לאורך הרגליים',cost:20,f:c=>c.maxOver(i=>c.barDist(i))<=15},
-    {k:'אגן וכתפיים יחד',cue:'האגן עולה לפני הכתפיים. דחפו את הרצפה עם הרגליים',cost:25,f:c=>c.hipsFirst()},
-    {k:'הורדה בשליטה',cue:'הורידו את המוט בשליטה, לא בנפילה',cost:15,f:c=>c.t2>=0.7}]},
-  press:{n:'לחיצת כתפיים',cam:'מהצד',j:['shoulder','elbow','wrist'],ph:'max',lab:['דחיפה','הורדה'],conc:0,sp:'wrist',checks:[
-    {k:'נעילה למעלה',cue:'ישרו את הידיים לגמרי מעל הראש',cost:20,f:c=>c.turnAng>=160},
-    {k:'טווח מלא',cue:'הורידו את המשקל עד גובה הכתפיים',cost:20,f:c=>c.rest<=95},
-    {k:'גב לא מתקמר',cue:'הגב מתקמר אחורה. כווצו בטן וישבן',cost:20,f:c=>c.maxOver(i=>c.torso(i))<=15},
-    {k:'הורדה בשליטה',cue:'הורידו בשליטה, לפחות שנייה',cost:10,f:c=>c.t2>=0.8}]},
-  lunge:{n:'מכרעים',cam:'מהצד',j:['hip','knee','ankle'],ph:'min',lab:['ירידה','עלייה'],conc:1,sp:'hip',lowSide:true,checks:[
-    {k:'עומק מלא',cue:'רדו עמוק יותר, עד ברך קדמית ב־90 מעלות',cost:25,f:c=>c.turnAng<=100},
-    {k:'גו זקוף',cue:'הגו נוטה קדימה. שמרו על חזה גבוה',cost:20,f:c=>c.torso(c.turn)<=25},
-    {k:'ירידה בשליטה',cue:'רדו לאט ובשליטה',cost:15,f:c=>c.t1>=0.7}]}
-};
-
-const TIPS=[
-  ['מהצד','רוב התרגילים מצלמים מהצד. מתח מצלמים מאחור או מלפנים.','M6 20h28M20 6v28'],
-  ['כל הגוף בפריים','מהראש ועד כפות הרגליים, בכל החזרות.','M8 8h24v24H8z'],
-  ['טלפון יציב','בגובה האגן, על חצובה או משהו יציב. לא ביד.','M14 6h12v28H14z'],
-  ['תאורה ובגדים','אור טוב ובגדים צמודים. קפוצ׳ון רחב מסתיר מפרקים.','M20 4v6M20 30v6M4 20h6M30 20h6'],
-  ['אדם אחד','אדם אחד בפריים, לפחות 3 חזרות, פחות מ־60 שניות.','M20 12a4 4 0 1 0 0 .1M12 34c0-6 4-10 8-10s8 4 8 10']
-];
-$('tips').innerHTML=TIPS.map(t=>`<div class="tip"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="${t[2]}" stroke="#e0301e" stroke-width="3" fill="none" stroke-linecap="round"/></svg><b>${t[0]}</b><p>${t[1]}</p></div>`).join('');
-
-// ---- inputs
-let ex=store.get('ex','squat'); if(!EX[ex]) ex='squat';
-$('exs').innerHTML=Object.entries(EX).map(([k,e])=>`<label><input type="radio" name="ex" value="${k}" ${k===ex?'checked':''}><span>${e.n}<small>${e.cam}</small></span></label>`).join('');
-$('exs').addEventListener('change',e=>{ex=e.target.value;store.set('ex',ex)});
-let unit=store.get('unit','cm'), acc=store.get('acc','best'), file=null;
-$('hCm').value=store.get('hCm',175);$('hFt').value=store.get('hFt',5);$('hIn').value=store.get('hIn',9);
-const setUnit=u=>{unit=u;store.set('unit',u);$('uCm').setAttribute('aria-pressed',u==='cm');$('uFt').setAttribute('aria-pressed',u!=='cm');$('cmBox').hidden=u!=='cm';$('ftBox').hidden=u==='cm'};
-const setAcc=a=>{acc=a;store.set('acc',a);$('aBest').setAttribute('aria-pressed',a==='best');$('aFast').setAttribute('aria-pressed',a!=='best');$('accHint').textContent=MODELS[a].hint};
-setUnit(unit);setAcc(acc);
-$('uCm').onclick=()=>setUnit('cm');$('uFt').onclick=()=>setUnit('ft');
-$('aBest').onclick=()=>setAcc('best');$('aFast').onclick=()=>setAcc('fast');
-['hCm','hFt','hIn'].forEach(id=>$(id).addEventListener('change',()=>store.set(id,+$(id).value)));
-const heightCm=()=>unit==='cm'?+$('hCm').value:(+$('hFt').value*30.48+ +$('hIn').value*2.54);
-let mode=store.get('mode','live'), facing=store.get('facing','user');
-const syncGo=()=>{$('go').disabled=mode==='file'&&!file;$('go').textContent=mode==='live'?'הפעלת מצלמה והתחלת סט':'תן ציון לחזרות'};
-const setMode=m=>{mode=m;store.set('mode',m);$('mLive').setAttribute('aria-pressed',m==='live');$('mFile').setAttribute('aria-pressed',m!=='live');$('liveBox').hidden=m!=='live';$('fileBox').hidden=m==='live';syncGo()};
-const setFacing=f=>{facing=f;store.set('facing',f);$('fUser').setAttribute('aria-pressed',f==='user');$('fEnv').setAttribute('aria-pressed',f!=='user')};
-$('mLive').onclick=()=>setMode('live');$('mFile').onclick=()=>setMode('file');
-$('fUser').onclick=()=>setFacing('user');$('fEnv').onclick=()=>setFacing('environment');
-$('voice').checked=store.get('voice',true);$('voice').onchange=e=>store.set('voice',e.target.checked);
-setMode(mode);setFacing(facing);
-
-const pick=f=>{if(!f)return;if(!f.type.startsWith('video')&&!/\.(mp4|mov|webm|m4v|avi)$/i.test(f.name)){showErr('זה לא קובץ וידאו.');return}file=f;$('fname').textContent=f.name;syncGo();hideErr()};
-$('drop').onclick=()=>$('file').click();
-$('drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}};
-$('file').onchange=e=>pick(e.target.files[0]);
-['dragenter','dragover'].forEach(n=>$('drop').addEventListener(n,e=>{e.preventDefault();$('drop').classList.add('over')}));
-['dragleave','drop'].forEach(n=>$('drop').addEventListener(n,e=>{e.preventDefault();$('drop').classList.remove('over')}));
-$('drop').addEventListener('drop',e=>pick(e.dataTransfer.files[0]));
-
-const showErr=m=>{$('err').textContent=m;$('err').classList.add('on')};
-const hideErr=()=>$('err').classList.remove('on');
-const busy=(on,title,text,p)=>{$('busy').classList.toggle('on',on);if(title!=null)$('bTitle').textContent=title;if(text!=null)$('bText').textContent=text;if(p!=null)$('bFill').style.width=(p*100).toFixed(1)+'%'};
-
-// ---- model
-const cache={}; let fileset=null, tsClock=0, cancelled=false;
-async function fetchModel(url,onp){
-  const r=await fetch(url); if(!r.ok) throw new Error('model '+r.status);
-  const tot=+r.headers.get('content-length')||0, rd=r.body.getReader(), parts=[]; let got=0;
-  for(;;){const {done,value}=await rd.read(); if(done)break; if(cancelled){rd.cancel();throw new Error('cancel')} parts.push(value); got+=value.length; onp(got,tot)}
-  const buf=new Uint8Array(got); let o=0; for(const p of parts){buf.set(p,o);o+=p.length} return buf;
-}
-async function landmarker(a){
-  if(cache[a]) return cache[a];
-  busy(true,'טוען את מודל הבינה המלאכותית','בהרצה הראשונה המודל יורד ונשמר בדפדפן.',0);
-  if(!fileset) fileset=await FilesetResolver.forVisionTasks(WASM);
-  const buf=await fetchModel(MODELS[a].url,(g,t)=>busy(true,null,`מוריד את מודל המעקב… ${(g/1048576).toFixed(1)}${t?' / '+(t/1048576).toFixed(1):''} מ״ב`,t?g/t:0));
-  busy(true,null,'מאתחל את המודל…',1);
-  const make=d=>PoseLandmarker.createFromOptions(fileset,{baseOptions:{modelAssetBuffer:buf,delegate:d},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5});
-  let l; try{l=await make('GPU')}catch(e){l=await make('CPU')}
-  return cache[a]=l;
-}
-
-// ---- video
-const v=$('v');
-const once=(el,ev,ms=4000)=>new Promise(r=>{let done=false;const h=()=>{if(done)return;done=true;el.removeEventListener(ev,h);r()};el.addEventListener(ev,h);setTimeout(h,ms)});
-let clipDur=0;
-async function loadVideo(f){
-  if(v.src) URL.revokeObjectURL(v.src);
-  v.src=URL.createObjectURL(f); v.load();
-  await new Promise((res,rej)=>{v.onloadeddata=()=>res();v.onerror=()=>rej(new Error('video'))});
-  if(!isFinite(v.duration)){v.currentTime=1e7;await once(v,'seeked',3000);v.currentTime=0;await once(v,'seeked',3000)} // webm from MediaRecorder
-}
-async function seekTo(t){ v.currentTime=t; await once(v,'seeked'); }
-
-async function track(lmk,fps){
-  const dur=Math.min(v.duration||0,60), step=1/fps, out=[]; const n=Math.floor(dur/step)+1; clipDur=dur;
-  for(let k=0;k<n;k++){
-    if(cancelled) throw new Error('cancel');
-    const t=Math.min(k*step+0.001,dur-0.01); await seekTo(t);
-    tsClock+=Math.max(1,Math.round(step*1000));
-    let r; try{r=lmk.detectForVideo(v,tsClock)}catch(e){r=null}
-    const lm=r&&r.landmarks&&r.landmarks[0];
-    out.push({t,lm:lm?lm.map(p=>[p.x,p.y,p.visibility??1]):null});
-    if(k%3===0) busy(true,'מנתח את התנועה',`פריים ${k+1} מתוך ${n}`,(k+1)/n);
-  }
-  return out;
-}
-
-// ---- math
-const ang=(a,b,c)=>{if(!a||!b||!c)return null;const x1=a.x-b.x,y1=a.y-b.y,x2=c.x-b.x,y2=c.y-b.y,d=Math.hypot(x1,y1)*Math.hypot(x2,y2);return d?Math.acos(Math.max(-1,Math.min(1,(x1*x2+y1*y2)/d)))*180/Math.PI:null};
-const pct=(arr,p)=>{const s=arr.filter(x=>x!=null).sort((a,b)=>a-b);if(!s.length)return null;return s[Math.min(s.length-1,Math.max(0,Math.round(p/100*(s.length-1))))]};
-const fill=a=>{const o=a.slice();let last=-1;for(let i=0;i<o.length;i++){if(o[i]!=null){if(last<0)for(let j=0;j<i;j++)o[j]=o[i];else for(let j=last+1;j<i;j++)o[j]=o[last]+(o[i]-o[last])*(j-last)/(i-last);last=i}}if(last>=0)for(let j=last+1;j<o.length;j++)o[j]=o[last];return o};
-const smooth=(a,w)=>a.map((_,i)=>{let s=0,n=0;for(let j=i-w;j<=i+w;j++)if(a[j]!=null){s+=a[j];n++}return n?s/n:null});
-
-function analyze(frames,key,hCm,W,H){
-  const E=EX[key], n=frames.length, fps=n>1?(n-1)/((frames[n-1].t-frames[0].t)||1):30;
-  const P=(i,name,side)=>{const f=frames[i];if(!f||!f.lm)return null;const p=f.lm[SIDE[side][name]];return {x:p[0]*W,y:p[1]*H,v:p[2]}};
-  const sig=side=>frames.map((f,i)=>{const [a,b,c]=E.j.map(nm=>P(i,nm,side));if(!a||!b||!c||Math.min(a.v,b.v,c.v)<0.3)return null;return ang(a,b,c)});
-  const vis=side=>frames.reduce((s,f,i)=>s+E.j.reduce((t,nm)=>{const p=P(i,nm,side);return t+(p?p.v:0)},0),0);
-  let side, raw;
-  if(E.lowSide){const sl=sig('L'),sr=sig('R');side=(pct(sl,5)??999)<=(pct(sr,5)??999)?'L':'R';raw=side==='L'?sl:sr}
-  else{side=vis('L')>=vis('R')?'L':'R';raw=sig(side)}
-  const valid=raw.filter(x=>x!=null).length;
-  if(valid<Math.max(8,n*0.4)) return {error:'לא הצלחנו לזהות גוף בצורה יציבה. ודאו שכל הגוף בפריים, שיש תאורה טובה ושמצלמים '+E.cam+'.'};
-  const s=smooth(fill(raw),fps>=25?2:1);
-  const work=E.ph==='min'?s:s.map(x=>-x);
-  const mn=pct(work,5),mx=pct(work,95),range=mx-mn;
-  // scale
-  const ds=frames.map((f,i)=>{const a=P(i,'nose',side),b=P(i,'heel',side);return a&&b&&a.v>.4&&b.v>.4?Math.hypot(a.x-b.x,a.y-b.y):null});
-  const d90=pct(ds,90); const scale=d90?hCm/(d90*1.07):null; // cm per px
-  const res={side,signal:s,frames,fps,scale,W,H,key,reps:[],lo:null,hi:null};
-  if(range<25){res.warn='לא זוהתה תנועה חוזרת ברורה. בדקו שבחרתם את התרגיל הנכון ושהמצלמה '+E.cam+'.';return res}
-  const lo=mn+0.35*range, hi=mx-0.35*range; res.lo=E.ph==='min'?lo:-lo; res.hi=E.ph==='min'?hi:-hi;
-  const rawReps=[]; let inDip=false,dipStart=0;
-  for(let i=0;i<n;i++){
-    if(!inDip){if(work[i]<lo){inDip=true;dipStart=i}}
-    else if(work[i]>hi){let t=dipStart;for(let j=dipStart;j<=i;j++)if(work[j]<work[t])t=j;rawReps.push(t);inDip=false}
-  }
-  if(inDip){let t=dipStart;for(let j=dipStart;j<n;j++)if(work[j]<work[t])t=j;if(work[n-1]-work[t]>0.5*range)rawReps.push(t)}
-  const T=i=>frames[i].t;
-  rawReps.forEach((turn,k)=>{
-    const L=k?rawReps[k-1]:0, R=k<rawReps.length-1?rawReps[k+1]:n-1;
-    let pk=-1e9;for(let j=L;j<=turn;j++)pk=Math.max(pk,work[j]);let start=L;for(let j=turn;j>=L;j--)if(work[j]>=pk-4){start=j;break}
-    let pk2=-1e9;for(let j=turn;j<=R;j++)pk2=Math.max(pk2,work[j]);let end=R;for(let j=turn;j<=R;j++)if(work[j]>=pk2-4){end=j;break}
-    if(k&&start<res.reps[k-1].end) start=res.reps[k-1].end;
-    const restA=E.ph==='min'?Math.max(s[start],s[end]):Math.min(s[start],s[end]);
-    const c={start,turn,end,turnAng:s[turn],rest:restA,t1:T(turn)-T(start),t2:T(end)-T(turn),
-      pt:(i,nm)=>P(i,nm,side),
-      ang3:(i,a,b,cc)=>ang(P(i,a,side),P(i,b,side),P(i,cc,side)),
-      torso:i=>{const sh=P(i,'shoulder',side),hp=P(i,'hip',side);return sh&&hp?Math.atan2(Math.abs(sh.x-hp.x),Math.max(1e-3,hp.y-sh.y))*180/Math.PI:0},
-      limbTilt:(i,a,b)=>{const p=P(i,a,side),q=P(i,b,side);return p&&q?Math.atan2(Math.abs(q.x-p.x),Math.max(1e-3,q.y-p.y))*180/Math.PI:0},
-      over:fn=>{const o=[];for(let i=start;i<=end;i++){const x=fn(i);if(x!=null&&!isNaN(x))o.push(x)}return o},
-      cm:px=>scale?px*scale:px/(d90||H)*170,
-    };
-    c.minOver=fn=>{const o=c.over(fn);return o.length?pct(o,5):999};
-    c.maxOver=fn=>{const o=c.over(fn);return o.length?pct(o,95):0};
-    c.spanOver=fn=>{const o=c.over(fn);return o.length?pct(o,95)-pct(o,5):0};
-    c.rise=(nm,a,b)=>{const p=P(a,nm,side),q=P(b,nm,side);return p&&q?c.cm(p.y-q.y):0};
-    c.chinOver=()=>{const no=P(turn,'nose','L'),w1=P(turn,'wrist','L'),w2=P(turn,'wrist','R');if(!no||!w1||!w2)return true;return no.y<=Math.max(w1.y,w2.y)};
-    c.barDist=i=>{const w=P(i,'wrist',side),a=P(i,'ankle',side),f=P(i,'foot',side);if(!w||!a||!f)return 0;return c.cm(Math.abs(w.x-(a.x+f.x)/2))};
-    c.hipsFirst=()=>{const k2=Math.round(start+(turn-start)*0.4);const h0=P(start,'hip',side),h1=P(k2,'hip',side),s0=P(start,'shoulder',side),s1=P(k2,'shoulder',side);if(!h0||!h1||!s0||!s1)return true;const hr=h0.y-h1.y,sr=s0.y-s1.y;return !(c.cm(hr)>5&&hr>1.6*Math.max(sr,1))};
-    const results=E.checks.map(ch=>{let ok=true;try{ok=!!ch.f(c)}catch(e){ok=true}return {k:ch.k,cue:ch.cue,cost:ch.cost,ok}});
-    const score=Math.max(0,100-results.filter(r=>!r.ok).reduce((a,r)=>a+r.cost,0));
-    // speed on concentric phase
-    const [a,b]=E.conc===0?[start,turn]:[turn,end];
-    const pa=P(a,E.sp,side),pb=P(b,E.sp,side);
-    const rom=pa&&pb?c.cm(Math.hypot(pa.x-pb.x,pa.y-pb.y)):null;
-    const dt=T(b)-T(a); const avg=rom!=null&&dt>0?rom/dt:null;
-    let peak=0;for(let i=a;i<b;i++){const p=P(i,E.sp,side),q=P(Math.min(i+2,b),E.sp,side);if(p&&q){const d=T(Math.min(i+2,b))-T(i);if(d>0)peak=Math.max(peak,c.cm(Math.hypot(p.x-q.x,p.y-q.y))/d)}}
-    res.reps.push({start,turn,end,t0:T(start),tt:T(turn),t1:T(end),ph1:c.t1,ph2:c.t2,turnAng:s[turn],score,checks:results,rom,avg,peak});
-  });
-  return res;
-}
-
-// ---- results UI
-let R=null; const cv=$('cv'), cx=cv.getContext('2d');
-const col=s=>s>=85?'#0a9f7c':s>=65?'#e88700':'#e0301e';
-const grade=s=>s>=90?'מצוין':s>=75?'טוב':s>=60?'סביר':'צריך עבודה';
-const f1=x=>x==null?'–':x.toFixed(1);
-
-function render(res){
-  R=res; const E=EX[res.key], reps=res.reps;
-  $('results').classList.add('on');
-  $('rTitle').textContent=E.n+': '+(reps.length?reps.length+' חזרות':'לא נמצאו חזרות');
-  $('rSub').textContent=(res.warn||'צד מנותח: '+(res.side==='L'?'שמאל':'ימין')+' · '+res.frames.length+' פריימים · '+Math.round(res.fps)+' פריימים לשנייה')+(res.scale?'':' · לא זוהו כפות רגליים, המרחקים משוערים');
-  const avg=reps.length?Math.round(reps.reduce((a,r)=>a+r.score,0)/reps.length):0;
-  $('sBig').innerHTML=(reps.length?avg:'–')+'<small>/100</small>'; $('sBig').style.color=reps.length?col(avg):'';
-  $('sGr').textContent=reps.length?grade(avg):'';
-  const mean=f=>{const o=reps.map(f).filter(x=>x!=null);return o.length?o.reduce((a,b)=>a+b,0)/o.length:null};
-  let fat=null; if(reps.length>=4){const a=mean.call(null,r=>null);const first=(reps[0].avg+reps[1].avg)/2,last=(reps.at(-1).avg+reps.at(-2).avg)/2;if(first>0)fat=Math.round((1-last/first)*100)}
-  const k=[
-    [reps.length,'חזרות'],
-    [f1(mean(r=>r.ph1))+' / '+f1(mean(r=>r.ph2))+' ש׳','קצב: '+E.lab[0]+' / '+E.lab[1]],
-    [mean(r=>r.rom)!=null?Math.round(mean(r=>r.rom))+' ס״מ':'–','טווח תנועה ממוצע'],
-    [mean(r=>r.avg)!=null?Math.round(mean(r=>r.avg))+' ס״מ/ש׳':'–','מהירות ממוצעת ב'+E.lab[E.conc]],
-  ];
-  if(fat!=null) k.push([fat+'%','ירידת מהירות מהחזרות הראשונות לאחרונות']);
-  if(reps.length) k.push([Math.round(Math.min(...reps.map(r=>r.turnAng)))+'°','זווית קיצון הכי טובה']);
-  $('kpis').innerHTML=k.map(x=>`<div class="kpi"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
-  // checks aggregate
-  const agg=E.checks.map((ch,i)=>({k:ch.k,cue:ch.cue,pass:reps.filter(r=>r.checks[i].ok).length,cost:ch.cost}));
-  const worst=agg.filter(a=>a.pass<reps.length).sort((a,b)=>(a.pass-b.pass)||(b.cost-a.cost))[0];
-  $('fix').innerHTML=reps.length?(worst?`<b>התיקון החשוב ביותר</b>${esc(worst.cue)}`:'<b>טכניקה נקייה</b>כל הבדיקות עברו בכל החזרות. אפשר להעלות משקל.'):`<b>מה לבדוק</b>${esc(res.warn||'')}`;
-  $('checks').innerHTML=reps.length?agg.map(a=>{const p=a.pass/reps.length;return `<li><span>${esc(a.k)}</span><b>${a.pass}/${reps.length}</b><div class="mini"><i style="width:${p*100}%;background:${col(p*100)}"></i></div></li>`}).join(''):'';
-  $('reps').innerHTML=reps.map((r,i)=>{const bad=r.checks.filter(c=>!c.ok);return `<div class="rep" tabindex="0" data-t="${r.t0}"><div class="h"><span>חזרה ${i+1}</span><em style="color:${col(r.score)}">${r.score}</em></div><div class="m">${E.lab[0]} ${f1(r.ph1)} ש׳ · ${E.lab[1]} ${f1(r.ph2)} ש׳ · ${Math.round(r.turnAng)}°${r.avg!=null?' · '+Math.round(r.avg)+' ס״מ/ש׳':''}</div>${bad.length?'<ul>'+bad.map(c=>`<li>${esc(c.cue)}</li>`).join('')+'</ul>':'<div class="m" style="color:#0a9f7c">כל הבדיקות עברו</div>'}</div>`}).join('');
-  $('rawT').innerHTML='<tr><th>חזרה</th><th>התחלה</th><th>נקודת מפנה</th><th>סוף</th><th>זווית</th><th>'+esc(E.lab[0])+'</th><th>'+esc(E.lab[1])+'</th><th>טווח ס״מ</th><th>מהירות ממוצעת</th><th>מהירות שיא</th><th>ציון</th></tr>'+reps.map((r,i)=>`<tr><td>${i+1}</td><td>${r.t0.toFixed(2)}</td><td>${r.tt.toFixed(2)}</td><td>${r.t1.toFixed(2)}</td><td>${Math.round(r.turnAng)}°</td><td>${f1(r.ph1)}</td><td>${f1(r.ph2)}</td><td>${r.rom!=null?Math.round(r.rom):'–'}</td><td>${r.avg!=null?Math.round(r.avg):'–'}</td><td>${Math.round(r.peak)||'–'}</td><td>${r.score}</td></tr>`).join('');
-  $('chCap').textContent='זווית '+jointName(E)+' לאורך הסרטון. כל חזרה צבועה לפי הציון שלה. לחיצה על הגרף קופצת לרגע הזה.';
-  // canvas size
-  const s=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight)); cv.width=Math.round(v.videoWidth*s); cv.height=Math.round(v.videoHeight*s);
-  v.currentTime=0; v.playbackRate=+$('rate').value; once(v,'seeked').then(()=>draw());
-  drawChart();
-  $('results').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-}
-const jointName=E=>({knee:'הברך',elbow:'המרפק',hip:'האגן'})[E.j[1]];
-
-function nearest(t){const f=R.frames;let lo=0,hi=f.length-1;while(lo<hi){const m=(lo+hi)>>1;if(f[m].t<t)lo=m+1;else hi=m}if(lo>0&&Math.abs(f[lo-1].t-t)<Math.abs(f[lo].t-t))lo--;return lo}
-
-function draw(src=v,t=v.currentTime,isLive=false){
-  if(!R) return; const W=cv.width, H=cv.height, u=Math.max(W,H)/900, E=EX[R.key];
-  cx.drawImage(src,0,0,W,H);
-  const i=nearest(t), f=R.frames[i], sx=W/R.W, sy=H/R.H;
-  if(f&&f.lm){
-    const p=k=>({x:f.lm[k][0]*W,y:f.lm[k][1]*H,v:f.lm[k][2]});
-    cx.lineCap='round';
-    for(const [a,b] of BONES){const A=p(a),B=p(b);if(A.v<.3||B.v<.3)continue;cx.strokeStyle='rgba(0,0,0,.5)';cx.lineWidth=7*u;cx.beginPath();cx.moveTo(A.x,A.y);cx.lineTo(B.x,B.y);cx.stroke();cx.strokeStyle='#fff';cx.lineWidth=4*u;cx.stroke()}
-    const J=E.j.map(nm=>p(SIDE[R.side][nm]));
-    cx.strokeStyle='#e0301e';cx.lineWidth=7*u;cx.beginPath();cx.moveTo(J[0].x,J[0].y);cx.lineTo(J[1].x,J[1].y);cx.lineTo(J[2].x,J[2].y);cx.stroke();
-    for(let k=0;k<33;k++){if(k>0&&k<11)continue;const q=p(k);if(q.v<.3)continue;cx.fillStyle='#e0301e';cx.beginPath();cx.arc(q.x,q.y,4.5*u,0,7);cx.fill()}
-    const a=R.signal[i]??ang(J[0],J[1],J[2]); if(a!=null){
-      const b=J[1], r=34*u, a1=Math.atan2(J[0].y-b.y,J[0].x-b.x), a2=Math.atan2(J[2].y-b.y,J[2].x-b.x);
-      let d=a2-a1; while(d>Math.PI)d-=2*Math.PI; while(d<-Math.PI)d+=2*Math.PI;
-      cx.strokeStyle='#ffd2cc';cx.lineWidth=4*u;cx.beginPath();cx.arc(b.x,b.y,r,a1,a1+d,d<0);cx.stroke();
-      const lab=Math.round(a)+'°'; cx.font=`700 ${22*u}px Rubik,sans-serif`; cx.direction='ltr'; const tw=cx.measureText(lab).width;
-      const bx=b.x+r*0.8, by=b.y-r*1.4; cx.fillStyle='#e0301e'; rr(bx,by,tw+18*u,32*u,8*u); cx.fill(); cx.fillStyle='#fff'; cx.textAlign='left'; cx.textBaseline='middle'; cx.fillText(lab,bx+9*u,by+16*u);
-    }
-  }
-  // panel
-  const done=R.reps.filter(r=>r.t1<=t+1e-3), cur=R.reps.find(r=>t>=r.t0&&t<=r.t1+1.2);
-  const pw=200*u, ph=96*u, px=W-pw-16*u, py=16*u;
-  cx.fillStyle='rgba(255,255,255,.94)'; rr(px,py,pw,ph,12*u); cx.fill();
-  cx.direction='rtl'; cx.textAlign='right'; cx.textBaseline='alphabetic';
-  cx.fillStyle='#5b5e66'; cx.font=`500 ${15*u}px Heebo,sans-serif`; cx.fillText(E.n+' · חזרות '+done.length+'/'+R.reps.length,px+pw-14*u,py+26*u);
-  const last=done.at(-1);
-  if(last){cx.fillStyle=col(last.score);cx.font=`800 ${44*u}px Rubik,sans-serif`;cx.direction='ltr';cx.textAlign='right';cx.fillText(String(last.score),px+pw-14*u,py+80*u);cx.direction='rtl';cx.fillStyle='#5b5e66';cx.font=`500 ${14*u}px Heebo,sans-serif`;cx.textAlign='left';cx.fillText('ציון חזרה '+done.length,px+14*u,py+76*u)}
-  else{cx.fillStyle='#141414';cx.font=`700 ${20*u}px Rubik,sans-serif`;cx.fillText('מתחילים…',px+pw-14*u,py+72*u)}
-  // cue band
-  if(cur&&t>=cur.tt){const bad=cur.checks.filter(c=>!c.ok);const msg=bad.length?bad[0].cue:'חזרה נקייה · '+cur.score;cx.font=`500 ${17*u}px Heebo,sans-serif`;cx.direction='rtl';const tw=Math.min(cx.measureText(msg).width,W-60*u);const bh=40*u,bx=W/2-tw/2-16*u,by=H-bh-18*u;cx.fillStyle=bad.length?'rgba(224,48,30,.92)':'rgba(10,159,124,.92)';rr(bx,by,tw+32*u,bh,10*u);cx.fill();cx.fillStyle='#fff';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(msg,W/2,by+bh/2,W-60*u);cx.textBaseline='alphabetic'}
-  // ui
-  if(isLive) return;
-  const dur=clipDur; $('seek').value=dur?Math.round(t/dur*1000):0; $('time').textContent=t.toFixed(1)+' / '+dur.toFixed(1)+' ש׳';
-  drawHead(t);
-}
-function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
-
-// chart
-const ch=$('ch'), chx=ch.getContext('2d'); let chartBase=null;
-function drawChart(){
-  if(!R) return; const dpr=devicePixelRatio||1, w=ch.clientWidth, h=ch.clientHeight; ch.width=w*dpr; ch.height=h*dpr; chx.setTransform(dpr,0,0,dpr,0,0);
-  chx.clearRect(0,0,w,h);
-  const s=R.signal, fr=R.frames, dur=fr.at(-1).t||1, mn=Math.min(...s)-8, mx=Math.max(...s)+8;
-  const X=t=>12+(w-24)*(1-t/dur), Y=a=>h-14-(h-28)*(a-mn)/(mx-mn); // RTL: time flows right-to-left
-  R.reps.forEach((r,i)=>{chx.fillStyle=col(r.score)+'33';chx.fillRect(X(r.t1),8,X(r.t0)-X(r.t1),h-16);chx.fillStyle=col(r.score);chx.font='600 12px Heebo,sans-serif';chx.textAlign='center';chx.fillText(String(i+1),(X(r.t0)+X(r.t1))/2,20)});
-  const ink=getComputedStyle(document.body).color;
-  if(R.lo!=null){chx.setLineDash([4,4]);chx.strokeStyle='rgba(127,127,127,.6)';chx.lineWidth=1;[R.lo,R.hi].forEach(y=>{chx.beginPath();chx.moveTo(12,Y(y));chx.lineTo(w-12,Y(y));chx.stroke()});chx.setLineDash([])}
-  chx.strokeStyle=ink;chx.lineWidth=2;chx.beginPath();s.forEach((a,i)=>{const x=X(fr[i].t),y=Y(a);i?chx.lineTo(x,y):chx.moveTo(x,y)});chx.stroke();
-  chx.fillStyle=ink;chx.font='12px Heebo,sans-serif';chx.textAlign='right';chx.fillText(Math.round(mx-8)+'°',w-14,Y(mx-8)-4);chx.fillText(Math.round(mn+8)+'°',w-14,Y(mn+8)+14);
-  chartBase=chx.getImageData(0,0,ch.width,ch.height); ch._X=X; ch._dur=dur;
-}
-function drawHead(t){if(!chartBase)return;chx.putImageData(chartBase,0,0);const x=ch._X(Math.min(t,ch._dur));chx.strokeStyle='#e0301e';chx.lineWidth=2;chx.beginPath();chx.moveTo(x,6);chx.lineTo(x,ch.clientHeight-6);chx.stroke()}
-ch.addEventListener('click',e=>{if(!R)return;const r=ch.getBoundingClientRect(),w=r.width;const t=(1-((e.clientX-r.left)-12)/(w-24))*ch._dur;v.currentTime=Math.max(0,Math.min(ch._dur,t))});
-const chRO=new ResizeObserver(()=>{drawChart();if(R)drawHead(v.currentTime)});chRO.observe(ch);
-
-// player
-let raf=0;
-const loop=()=>{draw();if(!v.paused&&!v.ended)raf=requestAnimationFrame(loop)};
-const setIco=p=>$('playIco').innerHTML=p?'<path d="M4 2h4v14H4zM10 2h4v14h-4z" fill="currentColor"/>':'<path d="M4 2l12 7-12 7z" fill="currentColor"/>';
-v.addEventListener('play',()=>{setIco(true);cancelAnimationFrame(raf);loop()});
-v.addEventListener('pause',()=>{setIco(false);draw()});
-v.addEventListener('ended',()=>setIco(false));
-v.addEventListener('seeked',()=>{if(R&&v.paused)draw()});
-v.addEventListener('timeupdate',()=>{if(R&&v.currentTime>clipDur+0.1){v.pause()}});
-$('play').onclick=()=>{if(!R)return;if(v.paused){if(v.ended||v.currentTime>=clipDur-0.05)v.currentTime=0;v.play().catch(()=>{})}else v.pause()};
-$('seek').oninput=e=>{if(!R)return;v.currentTime=e.target.value/1000*clipDur};
-$('rate').onchange=e=>v.playbackRate=+e.target.value;
-$('reps').addEventListener('click',e=>{const c=e.target.closest('.rep');if(c){v.pause();v.currentTime=+c.dataset.t;$('cv').scrollIntoView({block:'center'})}});
-$('reps').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.rep');if(c)c.click()}});
-
-// save
-$('save').onclick=async()=>{
-  if(!R)return; const types=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'];
-  const mime=types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
-  if(!mime||!cv.captureStream){$('saveMsg').textContent='הדפדפן הזה לא תומך בשמירת וידאו. נסו בכרום.';return}
-  $('save').disabled=true; $('saveMsg').textContent='מקליט את הסרטון המדורג בזמן אמת…';
-  const stream=cv.captureStream(30), rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8e6}), chunks=[];
-  rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-  const stopped=new Promise(r=>rec.onstop=r);
-  v.pause(); v.playbackRate=1; v.currentTime=0; await once(v,'seeked'); draw();
-  rec.start(200); await v.play().catch(()=>{});
-  await new Promise(r=>{const chk=()=>{if(v.ended||v.currentTime>=clipDur-0.05||v.paused){v.pause();r()}else setTimeout(chk,100)};chk()});
-  rec.stop(); await stopped;
-  const blob=new Blob(chunks,{type:mime.split(';')[0]}), a=document.createElement('a');
-  a.href=URL.createObjectURL(blob); a.download='form-check-'+R.key+(mime.includes('mp4')?'.mp4':'.webm'); document.body.appendChild(a); a.click(); a.remove();
-  v.playbackRate=+$('rate').value; $('save').disabled=false; $('saveMsg').textContent='הסרטון נשמר בתיקיית ההורדות.';
-};
-$('csv').onclick=()=>{
-  if(!R)return; const head=['t','angle'];for(let k=0;k<33;k++)head.push('x'+k,'y'+k,'v'+k);
-  const rows=R.frames.map((f,i)=>[f.t.toFixed(3),R.signal[i]!=null?R.signal[i].toFixed(1):''].concat(f.lm?f.lm.flatMap(p=>[p[0].toFixed(4),p[1].toFixed(4),p[2].toFixed(3)]):Array(99).fill('')).join(','));
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([head.join(',')+'\n'+rows.join('\n')],{type:'text/csv'}));a.download='form-check-'+R.key+'.csv';document.body.appendChild(a);a.click();a.remove();
-};
-$('again').onclick=()=>{v.pause();$('results').classList.remove('on');file=null;$('fname').textContent='';$('file').value='';syncGo();document.querySelector('.hero').scrollIntoView({behavior:'smooth'})};
-
-// ---- live camera
-const cam=$('cam'); let live=null;
-const say=txt=>{if(!$('voice').checked||!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(txt);u.lang='he-IL';const hv=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.startsWith('he'));if(hv)u.voice=hv;u.rate=1.1;speechSynthesis.speak(u)}catch(e){}};
+const cam=$('cam'), cv=$('cv'), cx=cv.getContext('2d');
 const NUM=['אחת','שתיים','שלוש','ארבע','חמש','שש','שבע','שמונה','תשע','עשר','אחת עשרה','שתים עשרה','שלוש עשרה','ארבע עשרה','חמש עשרה','שש עשרה','שבע עשרה','שמונה עשרה','תשע עשרה','עשרים'];
-async function startLive(h){
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) throw new Error('msg:הדפדפן הזה לא מאפשר גישה למצלמה. פתחו את הקובץ בכרום.');
-  let stream;
-  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280},height:{ideal:720}},audio:false})}
-  catch(e){throw new Error('msg:אין גישה למצלמה. אשרו את הבקשה של הדפדפן (בסמל המצלמה בשורת הכתובת) ונסו שוב.')}
-  cam.srcObject=stream; await cam.play().catch(()=>{}); await once(cam,'loadeddata',3000);
-  const lmk=await landmarker(acc); busy(false);
-  const W=cam.videoWidth||1280, H=cam.videoHeight||720, s=Math.min(1,1280/Math.max(W,H));
-  cv.width=Math.round(W*s); cv.height=Math.round(H*s);
-  const frames=[];
-  R={frames,signal:[],reps:[],side:'L',key:ex,W,H,lo:null,hi:null};
-  live={stream,frames,lmk,h,W,H,startAt:performance.now()+5000,t0:0,rec:null,chunks:[],spoken:0,lastAn:0,stop:false};
-  $('results').classList.add('on','live'); $('rTitle').textContent=EX[ex].n+': בזמן אמת';
-  $('cv').scrollIntoView({block:'center'});
-  const next=cb=>cam.requestVideoFrameCallback?cam.requestVideoFrameCallback(cb):requestAnimationFrame(cb);
-  const tick=()=>{
-    if(!live||live.stop) return;
-    const now=performance.now();
-    if(now<live.startAt){
-      draw(cam,0,true); const u=Math.max(cv.width,cv.height)/900;
-      cx.fillStyle='rgba(0,0,0,.45)';cx.fillRect(0,0,cv.width,cv.height);cx.fillStyle='#fff';cx.textAlign='center';cx.textBaseline='middle';cx.direction='ltr';
-      cx.font=`800 ${160*u}px Rubik,sans-serif`;cx.fillText(String(Math.ceil((live.startAt-now)/1000)),cv.width/2,cv.height/2);
-      cx.direction='rtl';cx.font=`500 ${26*u}px Heebo,sans-serif`;cx.fillText('היכנסו לעמדה, כל הגוף בפריים',cv.width/2,cv.height/2+120*u);cx.textBaseline='alphabetic';
-    }else{
-      if(!live.rec){
-        live.t0=now; say('מתחילים');
-        const mt=['video/webm;codecs=vp9','video/webm','video/mp4'].find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x));
-        if(mt){live.rec=new MediaRecorder(stream,{mimeType:mt});live.rec.ondataavailable=e=>e.data.size&&live.chunks.push(e.data);live.rec.start(500);live.mime=mt}else live.rec={state:'none'};
-      }
-      const t=(now-live.t0)/1000;
-      tsClock=Math.max(tsClock+1,Math.round(now));
-      let r=null; try{r=lmk.detectForVideo(cam,tsClock)}catch(e){}
-      const lm=r&&r.landmarks&&r.landmarks[0];
-      frames.push({t,lm:lm?lm.map(p=>[p.x,p.y,p.visibility??1]):null});
-      if(now-live.lastAn>400&&frames.length>10){
-        live.lastAn=now; const res=analyze(frames,ex,h,W,H);
-        if(!res.error){R=res;
-          while(live.spoken<R.reps.length){const rp=R.reps[live.spoken];live.spoken++;const bad=rp.checks.find(c=>!c.ok);say((NUM[live.spoken-1]||String(live.spoken))+(bad?'. '+bad.cue:''))}
-        }
-      }
-      draw(cam,t,true);
-      if(t>180){stopLive();return}
-    }
-    next(tick);
-  };
-  next(tick);
-}
-async function stopLive(){
-  if(!live||live.stop) return; const L=live; L.stop=true;
-  if(L.rec&&L.rec.state==='recording'){const st=new Promise(r=>L.rec.onstop=r);L.rec.stop();await st}
-  L.stream.getTracks().forEach(t=>t.stop()); cam.srcObject=null;
-  $('results').classList.remove('live'); live=null;
-  if(L.frames.length<15){$('results').classList.remove('on');showErr('הסט הסתיים מוקדם מדי. נסו שוב.');syncGo();return}
-  const res=analyze(L.frames,ex,L.h,L.W,L.H);
-  if(res.error){$('results').classList.remove('on');showErr(res.error);syncGo();return}
-  clipDur=L.frames.at(-1).t;
-  if(L.chunks.length){await loadVideo(new Blob(L.chunks,{type:L.mime.split(';')[0]}))}
-  render(res); syncGo();
-}
-$('stopLive').onclick=()=>stopLive();
 
-// run
-$('cancel').onclick=()=>{cancelled=true};
-$('form').addEventListener('submit',async e=>{
-  e.preventDefault(); if(mode==='file'&&!file) return; if(live) return; hideErr(); cancelled=false; $('go').disabled=true; v.pause(); R=null;
-  const h=heightCm(); if(!(h>=100&&h<=230)){showErr('הזינו גובה בין 100 ל־230 ס״מ.');syncGo();return}
-  if(mode==='live'){
-    try{busy(true,'מפעיל מצלמה','',0);await startLive(h)}
-    catch(err){busy(false);if(live){live.stream.getTracks().forEach(t=>t.stop());live=null}$('results').classList.remove('live');const m=String(err&&err.message||err);showErr(m==='cancel'?'בוטל.':m.startsWith('msg:')?m.slice(4):/fetch|network|model/i.test(m)?'הורדת המודל נכשלה. בדקו חיבור לאינטרנט.':'משהו השתבש: '+m);syncGo()}
-    return;
+// ---------- voice ----------
+const TTS='speechSynthesis' in window;
+let voice=null;
+const loadVoices=()=>{if(!TTS)return;voice=speechSynthesis.getVoices().find(v=>/^(he|iw)/i.test(v.lang))||null};
+if(TTS){loadVoices();speechSynthesis.addEventListener?.('voiceschanged',loadVoices)}
+let speaking=false,lastSpoke=0,tok=0,capT=0; const lastKey={};
+function caption(t){if(voice)return;$('cap').textContent=t;$('cap').classList.add('on');clearTimeout(capT);capT=setTimeout(()=>$('cap').classList.remove('on'),2600)}
+// prio 0 = setup hint, 1 = live correction, 2 = rep / set result (interrupts)
+function speak(text,{prio=1,key=text,cool=6}={}){
+  const now=performance.now();
+  if(lastKey[key]&&now-lastKey[key]<cool*1000) return false;
+  if(prio<2){if(speaking)return false;if(prio===1&&now-lastSpoke<2200)return false}
+  lastKey[key]=now; lastSpoke=now; caption(text);
+  if(!TTS) return true;
+  if(speaking) speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text); u.lang='he-IL'; if(voice)u.voice=voice; u.rate=1.05;
+  const my=++tok; speaking=true; const done=()=>{if(my===tok)speaking=false};
+  u.onend=done; u.onerror=done; setTimeout(done,1200+text.length*110);
+  speechSynthesis.speak(u); return true;
+}
+
+// ---------- geometry for one frame ----------
+let W=0,H=0;
+function geo(lm,forceSide){
+  const p=(s,n)=>{const q=lm[SIDE[s][n]];return {x:q[0]*W,y:q[1]*H,v:q[2]}};
+  const vs=s=>['shoulder','elbow','wrist','hip','knee','ankle'].reduce((a,n)=>a+p(s,n).v,0);
+  const s=forceSide||(vs('L')>=vs('R')?'L':'R'); const g=n=>p(s,n);
+  const sh=g('shoulder'),el=g('elbow'),wr=g('wrist'),hp=g('hip'),kn=g('knee'),an=g('ankle'),he=g('heel'),ft=g('foot'),no=p('L','nose');
+  if(sh.v<.4||hp.v<.4) return null;
+  const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)||1, torso=d(sh,hp);
+  const okLeg=kn.v>.4&&an.v>.4, okArm=el.v>.4&&wr.v>.4;
+  const kL=ang(p('L','hip'),p('L','knee'),p('L','ankle')), kR=ang(p('R','hip'),p('R','knee'),p('R','ankle'));
+  const wL=p('L','wrist'),wR=p('R','wrist'), wy=Math.min(wL.y,wR.y);
+  const horiz=Math.abs(sh.x-hp.x)>Math.abs(sh.y-hp.y);
+  const dir=horiz?Math.sign(no.x-hp.x):(he.v>.4&&ft.v>.4?Math.sign(ft.x-he.x):0); // facing direction along x
+  const shin=okLeg?d(kn,an):torso*0.9, arm=okArm?d(sh,el)+d(el,wr):torso;
+  let sag=0; if(horiz&&an.v>.4&&Math.abs(an.x-sh.x)>1){const yl=sh.y+(an.y-sh.y)*(hp.x-sh.x)/(an.x-sh.x);sag=(hp.y-yl)/d(sh,an)}
+  return {side:s,
+    knee:okLeg?Math.min(kL??999,kR??999):null,
+    hip:kn.v>.4?ang(sh,hp,kn):null,
+    elbow:okArm?ang(sh,el,wr):null,
+    tilt:Math.atan2(Math.abs(sh.x-hp.x),Math.max(1e-3,hp.y-sh.y))*180/Math.PI,
+    up:wy<no.y, upS:wy<sh.y, below:(wL.y+wR.y)/2>hp.y,
+    sep:okLeg?Math.abs(p('L','ankle').x-p('R','ankle').x)/d(hp,an):0,
+    wy:wy/torso, sy:sh.y/torso,
+    frontal:Math.abs(p('L','shoulder').x-p('R','shoulder').x)>0.55*torso,
+    feet:Math.max(p('L','ankle').v,p('R','ankle').v)>.4,
+    kneeFwd:dir&&ft.v>.4?(kn.x-ft.x)*dir/shin:0,
+    handFwd:dir&&okArm?(wr.x-sh.x)*dir/arm:0,
+    wristFwd:dir&&okArm?(wr.x-sh.x)*dir/arm:0,
+    barOff:ft.v>.4&&an.v>.4?Math.abs(wr.x-(an.x+ft.x)/2)/shin:0,
+    armTilt:el.v>.4?Math.atan2(Math.abs(el.x-sh.x),Math.max(1e-3,el.y-sh.y))*180/Math.PI:0,
+    sag};
+}
+
+// ---------- which exercise is this? ----------
+function detectEx(win){
+  const v=win.filter(f=>f.lm).map(f=>geo(f.lm)).filter(Boolean);
+  if(v.length<15) return null;
+  const vals=k=>v.map(x=>x[k]).filter(x=>x!=null);
+  const R=k=>{const a=vals(k);return a.length>8?pct(a,95)-pct(a,5):0};
+  const M=k=>{const a=vals(k);return a.length?pct(a,50):0};
+  const fr=k=>v.filter(x=>x[k]).length/v.length;
+  const rk=R('knee'),rh=R('hip'),re=R('elbow');
+  if(Math.max(rk,rh,re)<35) return null;
+  if(M('tilt')>60) return re>=30?'pushup':null;
+  if(rk>=45) return R('tilt')>40&&fr('below')>0.6?'deadlift':(M('sep')>0.45?'lunge':'squat');
+  if(rh>=40&&fr('below')>0.6&&R('tilt')>25) return 'deadlift';
+  if(fr('up')>0.8&&re>=35) return R('wy')<0.5*R('sy')?'pullup':'press';
+  if(fr('upS')>0.6&&re>=45) return 'press';
+  if(re>=50&&fr('upS')<0.2) return 'curl';
+  return null;
+}
+
+// ---------- live corrections (said during the movement) ----------
+const LIVE={
+  squat:[{say:'תרים את החזה',f:g=>g.knee!=null&&g.knee<150&&g.tilt>50},
+         {say:'תשב יותר אחורה עם האגן',f:g=>g.knee!=null&&g.knee<120&&g.kneeFwd>0.45}],
+  pushup:[{say:'תרים קצת את האגן, תכווץ בטן',f:g=>g.sag>0.07},
+          {say:'תוריד את האגן, גוף בקו ישר',f:g=>g.sag<-0.09},
+          {say:'תזיז את הידיים קצת אחורה, מתחת לכתפיים',f:g=>g.handFwd>0.32}],
+  curl:[{say:'תצמיד את המרפק לגוף',f:g=>g.armTilt>28},
+        {say:'בלי תנופה, תעמוד יציב',f:g=>g.tilt>14}],
+  press:[{say:'תכווץ בטן, אל תתקמר אחורה',f:g=>g.tilt>15},
+         {say:'תעלה את הידיים קצת אחורה, מעל הראש',f:g=>g.elbow!=null&&g.elbow>140&&g.wristFwd>0.3}],
+  deadlift:[{say:'תקרב את המוט לרגליים',f:g=>g.hip!=null&&g.hip<150&&g.barOff>0.35}],
+  lunge:[{say:'תזקוף את הגב',f:g=>g.knee!=null&&g.knee<130&&g.tilt>25},
+         {say:'צעד קצת יותר ארוך',f:g=>g.knee!=null&&g.knee<115&&g.kneeFwd>0.45}],
+  pullup:[{say:'בלי נדנוד, רגליים יציבות',f:g=>g.hip!=null&&g.hip<140}]
+};
+
+// ---------- session state ----------
+let lmk=null,stream=null,facing='environment',frames=[],t0=0,tsClock=0,running=false;
+let ex=null,exSince=0,exSinceMs=0,lastTT=-1,lastSide=null,setReps=0,lastRepMs=0,cleanStreak=0,focus={},lastLogic=0,lastSeenMs=0,redUntil=0,seenOnce=false,hold={},cand=null;
+
+function onRep(r){
+  setReps++; lastRepMs=performance.now();
+  const n=NUM[setReps-1]||String(setReps);
+  const bad=r.checks.filter(c=>!c.ok).sort((a,b)=>b.cost-a.cost)[0];
+  if(bad){
+    focus[bad.say]=(focus[bad.say]||0)+1; cleanStreak=0; redUntil=lastRepMs+1500;
+    const justSaid=lastKey[bad.say]&&lastRepMs-lastKey[bad.say]<4000;
+    speak(justSaid?n:n+'. '+bad.say,{prio:2,key:'rep'+setReps+'_'+lastRepMs,cool:0});
+    if(!justSaid) lastKey[bad.say]=lastRepMs;
+  }else{
+    cleanStreak++;
+    speak(n+(cleanStreak%3===0?'. מושלם':''),{prio:2,key:'rep'+setReps+'_'+lastRepMs,cool:0});
   }
+}
+function endSet(){
+  const top=Object.entries(focus).sort((a,b)=>b[1]-a[1])[0];
+  const msg=`כל הכבוד, ${setReps} חזרות.`+(top&&top[1]>=Math.max(2,setReps*0.3)?` בסט הבא תתמקד: ${top[0]}`:setReps>=3&&!top?' טכניקה מושלמת':'');
+  speak(msg,{prio:2,key:'set'+performance.now(),cool:0});
+  setReps=0; focus={}; cleanStreak=0; ex=null; cand=null;
+}
+function persist(key,cond,now,ms=350){if(!cond){hold[key]=0;return false}if(!hold[key])hold[key]=now;return now-hold[key]>=ms}
+
+function logic(now,t,g){
+  // setup guidance
+  if(!g){ if(now-lastSeenMs>2500) speak('אני לא רואה אותך. תיכנס למסגרת',{prio:0,key:'nosee',cool:10}); return }
+  lastSeenMs=now;
+  if(persist('feet',!g.feet&&ex!=='pullup',now,1500)) speak('תתרחק קצת אחורה, אני צריך לראות את כל הגוף',{prio:0,key:'feet',cool:12});
+  else if(!seenOnce&&g.feet){seenOnce=true;speak('מעולה, אני רואה אותך. תתחיל כשאתה מוכן',{prio:0,key:'ready',cool:9999})}
+  if(!ex&&persist('front',g.frontal&&!g.up,now,2500)) speak('תסתובב הצידה אליי',{prio:0,key:'front',cool:15});
+  if(now-lastLogic<300) return; lastLogic=now;
+  if(!ex){
+    const e=detectEx(frames.filter(f=>f.t>t-5));
+    if(e&&e===cand){ex=e;exSince=t;exSinceMs=now;speak(EX[e].n+'. יאללה',{prio:2,key:'ex'+e+now,cool:0})}
+    cand=e; return;
+  }
+  const win=frames.filter(f=>f.t>=Math.max(t-20,exSince-6));
+  const res=analyze(win,ex,175,W,H);
+  if(!res.error){
+    lastSide=res.side;
+    const lastT=win[win.length-1].t;
+    for(const r of res.reps){ if(r.tt>lastTT+0.6&&r.t1<lastT-0.05){lastTT=r.tt;onRep(r)} }
+  }
+  if(setReps>0&&now-lastRepMs>6500) endSet();
+  else if(setReps===0&&now-exSinceMs>12000){ex=null;cand=null} // wrong guess or long pause: look again
+}
+
+function liveChecks(now,lm){
+  if(!ex||!LIVE[ex]) return;
+  const g=geo(lm,lastSide); if(!g) return;
+  for(const c of LIVE[ex]){ if(persist('L:'+c.say,c.f(g),now)){ if(speak(c.say,{prio:1,cool:5})) redUntil=now+1500 } }
+}
+
+// ---------- drawing ----------
+function draw(lm,now){
+  const w=cv.width,h=cv.height,u=Math.max(w,h)/900;
+  cx.drawImage(cam,0,0,w,h);
+  if(lm){
+    const col=now<redUntil?'#ff3b2f':'#19d38f';
+    const p=k=>({x:lm[k][0]*w,y:lm[k][1]*h,v:lm[k][2]});
+    cx.lineCap='round';
+    for(const [a,b] of BONES){const A=p(a),B=p(b);if(A.v<.3||B.v<.3)continue;cx.strokeStyle='rgba(0,0,0,.45)';cx.lineWidth=9*u;cx.beginPath();cx.moveTo(A.x,A.y);cx.lineTo(B.x,B.y);cx.stroke();cx.strokeStyle=col;cx.lineWidth=5*u;cx.stroke()}
+    cx.fillStyle='#fff';for(let k=11;k<33;k++){const q=p(k);if(q.v<.3)continue;cx.beginPath();cx.arc(q.x,q.y,4*u,0,7);cx.fill()}
+    const n=p(0);if(n.v>.3){cx.beginPath();cx.arc(n.x,n.y,6*u,0,7);cx.fill()}
+  }
+  if(setReps>0){
+    cx.save(); if(cv.classList.contains('mirror')){cx.translate(w,0);cx.scale(-1,1)}
+    cx.font=`800 ${120*u}px system-ui,sans-serif`;cx.textAlign='left';cx.textBaseline='top';cx.direction='ltr';
+    cx.fillStyle='rgba(0,0,0,.35)';cx.fillText(String(setReps),26*u,26*u);cx.fillStyle='rgba(255,255,255,.9)';cx.fillText(String(setReps),22*u,22*u);
+    cx.restore();
+  }
+}
+
+// ---------- main loop ----------
+function tick(){
+  if(!running) return;
+  const now=performance.now(), t=(now-t0)/1000;
+  if(cam.readyState>=2){
+    tsClock=Math.max(tsClock+1,Math.round(now));
+    let r=null; try{r=lmk.detectForVideo(cam,tsClock)}catch(e){}
+    const raw=r&&r.landmarks&&r.landmarks[0];
+    const lm=raw?raw.map(p=>[p.x,p.y,p.visibility??1]):null;
+    frames.push({t,lm}); if(frames.length&&frames[0].t<t-30) frames.splice(0,frames.findIndex(f=>f.t>=t-30));
+    const g=lm?geo(lm,ex?lastSide:null):null;
+    logic(now,t,g);
+    if(lm) liveChecks(now,lm);
+    draw(lm,now);
+  }
+  cam.requestVideoFrameCallback?cam.requestVideoFrameCallback(tick):requestAnimationFrame(tick);
+}
+
+// ---------- start ----------
+async function openCam(){
+  if(stream) stream.getTracks().forEach(t=>t.stop());
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},audio:false});
+  cam.srcObject=stream; await cam.play().catch(()=>{});
+  await new Promise(r=>{if(cam.videoWidth)return r();cam.onloadedmetadata=()=>r();setTimeout(r,3000)});
+  W=cam.videoWidth||1280;H=cam.videoHeight||720;
+  const s=Math.min(1,1280/Math.max(W,H)); cv.width=Math.round(W*s); cv.height=Math.round(H*s);
+  const st=stream.getVideoTracks()[0].getSettings?.()||{};
+  cv.classList.toggle('mirror',st.facingMode?st.facingMode==='user':facing==='user');
+}
+async function loadModel(){
+  const ring=document.querySelector('#go .ring circle');
+  const r=await fetch(MODEL); if(!r.ok) throw new Error('model');
+  const tot=+r.headers.get('content-length')||0, rd=r.body.getReader(), parts=[]; let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(tot)ring.style.strokeDashoffset=578*(1-got/tot)}
+  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+  const fs=await FilesetResolver.forVisionTasks(WASM);
+  const make=d=>PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetBuffer:buf,delegate:d},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5});
+  try{return await make('GPU')}catch(e){return await make('CPU')}
+}
+let wake=null;
+const keepAwake=async()=>{try{wake=await navigator.wakeLock?.request('screen')}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&running)keepAwake()});
+
+$('go').addEventListener('click',async()=>{
+  if($('go').classList.contains('load')) return;
+  $('go').classList.add('load');
+  speak('מתחילים. תעמוד מהצד, כך שאראה את כל הגוף',{prio:2,key:'hello',cool:0}); // first speech must come from the tap (iOS)
   try{
-    busy(true,'טוען את הסרטון','',0);
-    await loadVideo(file);
-    if(!v.videoWidth) throw new Error('video');
-    const lmk=await landmarker(acc);
-    const frames=await track(lmk,MODELS[acc].fps);
-    busy(true,'מחשב ציונים','',1);
-    const res=analyze(frames,ex,h,v.videoWidth,v.videoHeight);
-    if(res.error) throw new Error('msg:'+res.error);
-    if((v.duration||0)>60.5) res.warn=(res.warn?res.warn+' · ':'')+'נותחו רק 60 השניות הראשונות.';
-    busy(false); render(res);
-  }catch(err){
-    busy(false);
-    const m=String(err&&err.message||err);
-    showErr(m==='cancel'?'בוטל.':m.startsWith('msg:')?m.slice(4):m==='video'?'לא הצלחנו לפתוח את הסרטון. נסו קובץ MP4 או MOV.':m.startsWith('model')||/fetch|network/i.test(m)?'הורדת המודל נכשלה. בדקו חיבור לאינטרנט ונסו שוב.':'משהו השתבש: '+m);
-    console.error(err);
-  }finally{syncGo()}
+    if(!navigator.mediaDevices?.getUserMedia) throw new Error('nocam');
+    const [m]=await Promise.all([loadModel(),openCam()]); lmk=m;
+  }catch(e){
+    $('go').classList.remove('load');
+    const msg=e.message==='model'?'אין חיבור לאינטרנט. נסה שוב.':'אין גישה למצלמה. תאשר גישה למצלמה בדפדפן ונסה שוב.';
+    $('hint').textContent=msg; speak(msg,{prio:2,key:'err'+Date.now(),cool:0}); return;
+  }
+  $('start').style.display='none'; $('stage').classList.add('on');
+  t0=performance.now(); lastSeenMs=t0; running=true; keepAwake(); tick();
 });
+// double tap: switch front / back camera
+let lastTap=0;
+$('stage').addEventListener('pointerup',async()=>{const n=performance.now();if(n-lastTap<350){facing=facing==='user'?'environment':'user';try{await openCam()}catch(e){}}lastTap=n});
 }
 </script>
 </body>
